@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Price History</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        width: 420px;
+        padding: 12px;
+      }
+      h3 {
+        margin: 0 0 8px 0;
+        font-size: 16px;
+      }
+      #meta {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 8px;
+        align-items: center;
+      }
+      .stat {
+        background: #f6f6f6;
+        padding: 6px 8px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      #controls {
+        margin: 10px 0;
+        display: flex;
+        gap: 6px;
+      }
+      .range-btn {
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        background: white;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      .range-btn.active {
+        background: #6f42c1;
+        color: white;
+        border-color: #6f42c1;
+      }
+      canvas {
+        background: white;
+        border-radius: 8px;
+      }
+      #response {
+        margin-top: 8px;
+        font-size: 12px;
+        color: #444;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>Price History Graph</h3>
+    <div
+      id="productId"
+      style="font-size: 13px; color: #666; margin-bottom: 8px"
+    ></div>
+
+    <div id="meta">
+      <div class="stat" id="currentPrice">Current: —</div>
+      <div class="stat" id="lowestPrice">Lowest: —</div>
+      <div class="stat" id="avgPrice">Average: —</div>
+      <div class="stat" id="highestPrice">Highest: —</div>
+    </div>
+
+    <div id="controls">
+      <button class="range-btn" data-range="1M" id="btn-1M">1M</button>
+      <button class="range-btn" data-range="6M" id="btn-6M">6M</button>
+      <button class="range-btn" data-range="1Y" id="btn-1Y">1Y</button>
+      <button class="range-btn active" data-range="ALL" id="btn-ALL">
+        ALL
+      </button>
+    </div>
+
+    <canvas id="priceChart" width="400" height="220"></canvas>
+
+    <div id="response"></div>
+
+    <div id="buyRecommendation" style="margin-top: 12px">
+      <div style="font-size: 14px; text-align: center; margin-bottom: 6px">
+        Is this a good time to buy this product?
+      </div>
+      <div
+        id="recommendationBar"
+        style="
+          display: flex;
+          border-radius: 6px;
+          overflow: hidden;
+          height: 28px;
+          font-size: 13px;
+          cursor: default;
+        "
+      >
+        <div
+          id="rec-exactly"
+          style="
+            flex: 1;
+            background: #4caf50;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          Exactly
+        </div>
+        <div
+          id="rec-indeed"
+          style="
+            flex: 1;
+            background: #f0ad4e;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          Indeed
+        </div>
+        <div
+          id="rec-maybe"
+          style="
+            flex: 1;
+            background: #e67e5d;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          Maybe
+        </div>
+        <div
+          id="rec-nope"
+          style="
+            flex: 1;
+            background: #d9534f;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          Nope
+        </div>
+      </div>
+      <div
+        id="recommendationText"
+        style="font-size: 12px; color: #555; margin-top: 4px"
+      ></div>
+    </div>
+
+    <script src="chart.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

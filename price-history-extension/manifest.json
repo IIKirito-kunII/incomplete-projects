@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Price History Graph",
+  "version": "1.0",
+  "description": "Shows price history graph for Amazon/Flipkart products",
+  "permissions": ["tabs", "activeTab"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
